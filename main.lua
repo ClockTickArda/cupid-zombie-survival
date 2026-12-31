@@ -1,17 +1,42 @@
+local loadedModules = {}
+
 function love.load()
-  -- Runs once when the game starts.
-end
+  print("[Loader]: FOREST SURVIVAL, by ClockTickArda!")
+  print("[Loader]: Version: 0.1 Alpha")
+  print("[Loader]: Loading modules")
+  print("----------------------------")
 
-function love.update(dt)
-  -- Runs every frame. dt is the time since the last frame, in seconds.
+  local ModulesToBeLoaded = love.filesystem.getDirectoryItems("Modules")
 
+  for i, filename in ipairs(ModulesToBeLoaded) do
+    if filename:sub(-4) == ".lua" then
+      local moduleName = filename:sub(1, -5) --Delete the .lua string.
+      local loadedM = require("Modules." .. moduleName)
+      loadedModules[moduleName] = loadedM
+      print("[Loader]: Loaded [" .. moduleName .. "]")
+    end
+  end
+
+  print("----------------------------")
+  print("[Loader]: Initializing modules")
+  print("----------------------------")
+
+  for moduleName, mod in pairs(loadedModules) do
+    if type(mod.Init) == "function" then
+      mod:Init()
+      print("[Loader]: Initialized [" .. moduleName .. "]")
+    end
+  end
+
+  print("[Loader]: All good!")
 end
 
 function love.draw()
-  -- Runs every frame after update. Draw everything here.
-  love.graphics.print("Zombie Survival - Soon!", 300, 300)
+  loadedModules.Character:Draw()
+  loadedModules.UI:Draw()
 end
 
-function love.keypressed(key)
-
+function love.update(dt)
+  loadedModules.InputHandler:Update(dt)
+  loadedModules.Stamina:Update(dt)
 end

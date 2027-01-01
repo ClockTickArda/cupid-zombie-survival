@@ -7,12 +7,9 @@ Character.CharacterTable = {
   characterYSpeed = 150,
   baseXSpeed = 200,
   baseYSpeed = 150,
-  Health = 100, --For now its just a variable.Nothing else.
+  Health = 100,
+  DamageDebounce = false,
 }
-
-function Character.Init()
-
-end
 
 function Character:Draw()
   love.graphics.setColor(0,0,0)

@@ -2,15 +2,14 @@ local InputHandler = {}
 local character = require("Modules.Character")
 local Stamina = require("Modules.Stamina")
 local Intro = require("Modules.Intro")
+local Gun = require("Modules.Gun")
 
 local CharacterTable = character.CharacterTable
 
---A little fix required:Make the character not leave the screen.
 function InputHandler:Update(dt)
-  --Character input handling section
+  -- Intro devam ederken hareketi engelle
+  if Intro.Playing == true then return end
 
-  if Intro.Playing == true then return end --Character move protection while being in intro.
-  
   if love.keyboard.isDown("w") then
     CharacterTable.characterYPos = CharacterTable.characterYPos - CharacterTable.characterYSpeed * dt
   end
@@ -28,6 +27,18 @@ function InputHandler:Update(dt)
   else
     Stamina.Sprinting = false
   end
+  if love.mouse.isDown("1") then
+    Gun.Shooting = true
+  else
+    Gun.Shooting = false
+  end
+
+  -- Prevent character from going outside the screen
+  local screenW, screenH = love.graphics.getDimensions()
+  local margin = 15 --character radius
+
+  CharacterTable.characterXPos = math.max(margin, math.min(screenW - margin, CharacterTable.characterXPos))
+  CharacterTable.characterYPos = math.max(margin, math.min(screenH - margin, CharacterTable.characterYPos))
 end
 
 return InputHandler

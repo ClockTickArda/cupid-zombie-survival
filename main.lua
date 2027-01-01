@@ -1,4 +1,5 @@
 local loadedModules = {}
+local cupid = require("cupid")
 
 function love.load()
   print("[Loader]: ZOMBIE SURVIVAL, by ClockTickArda!")
@@ -32,13 +33,21 @@ function love.load()
 end
 
 function love.draw()
+  loadedModules.BackgroundManager:Draw()
   loadedModules.Intro:Draw()
+  loadedModules.Zombie:Draw()
   loadedModules.Character:Draw()
-  loadedModules.UI:Draw() --i know that this will cause overlapping.But for intro.I need this.
+  loadedModules.Gun:Draw()
+  loadedModules.UI:Draw()
+  loadedModules.WaveSystem:Draw()
 end
 
 function love.update(dt)
+  cupid.update(dt)
   loadedModules.InputHandler:Update(dt)
+  loadedModules.Timer:Update(dt)
   loadedModules.Stamina:Update(dt)
   loadedModules.Intro:Update(dt)
+  loadedModules.Zombie:Update(dt)
+  loadedModules.Gun:Update(dt)
 end

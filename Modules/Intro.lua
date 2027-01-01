@@ -43,7 +43,7 @@ function Intro:Update(dt)
     Intro.Playing = false
     yellSound:stop()
     runningSound:stop()
-    Character.CharacterTable.characterXPos = 400
+    Character.CharacterTable.characterXPos = 800
     Character.CharacterTable.characterYPos = 400
     print("[INTRO]: Intro completed.")
     return

@@ -6,6 +6,7 @@ A 2D zombie survival game built with LÖVE (Love2D).
 Controls:
 WASD - Movement
 Left Shift - Sprint
+Left Mouse Button - Shoot
 
 **[Play it on Cupid](https://cupid.hackclub.com/play/waq9q6v59e)**
 

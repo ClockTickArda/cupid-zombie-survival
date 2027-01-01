@@ -1,9 +1,12 @@
 local Gun = {}
 local Character = require("Modules.Character")
+local Zombie = require("Modules.Zombie")
+local WaveSystem = require("Modules.WaveSystem")
 
 local GunSpeed = 800
 local GunCooldown = 0.5
 local cooldownTimer = 0
+local GunDamage = 5
 
 local Bullets = {}
 
@@ -77,8 +80,36 @@ function Gun:Update(dt)
     bullet.XPos = bullet.XPos + bullet.dirX * GunSpeed * dt
     bullet.YPos = bullet.YPos + bullet.dirY * GunSpeed * dt
 
+    local bulletHit = false
+
+    for j = #Zombie.ZombiesTable, 1, -1 do
+      local zombie = Zombie.ZombiesTable[j]
+
+      --The distance between the zombie and the bullet
+      local dx = bullet.XPos - zombie.XPos
+      local dy = bullet.YPos - zombie.YPos
+      local distance = math.sqrt(dx * dx + dy * dy)
+
+      --Hit prediction(bullet and the zombie radius)
+      if distance < (bullet.radius + 15) then
+        zombie.Health = zombie.Health - GunDamage
+        bulletHit = true
+        
+        if zombie.Health <= 0 then
+          local zombieDeathSound = love.audio.newSource("sounds/zombieDeath.mp3", "static")
+          zombieDeathSound:setVolume(0.1)
+          zombieDeathSound:play()
+          zombie.idleSound:stop()
+          WaveSystem:ZombieKilled()
+          table.remove(Zombie.ZombiesTable, j)
+        end
+        
+        break --prevent bullet from dual hit.
+      end
+    end
+
     --delete after leaving the screen.
-    if bullet.XPos < -20 or bullet.XPos > screenWidth + 20 or bullet.YPos < -20 or bullet.YPos > screenHeight + 20 then
+    if bulletHit or bullet.XPos < -20 or bullet.XPos > screenWidth + 20 or bullet.YPos < -20 or bullet.YPos > screenHeight + 20 then
       table.remove(Bullets, i)
     end
   end

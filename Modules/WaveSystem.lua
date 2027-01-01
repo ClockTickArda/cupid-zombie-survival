@@ -2,11 +2,40 @@ local WaveSystem = {}
 local Intro = require("Modules.Intro")
 local Zombie = require("Modules.Zombie")
 local Timer = require("Modules.Timer")
+local Character = require("Modules.Character")
 
 WaveSystem.Configuration = {
   [1] = {
     ["Zombie"] = 5,
-  }
+  },
+  [2] = {
+    ["Zombie"] = 5,
+    ["SpeedyZombie"] = 5,
+  },
+  [3] = {
+    ["Zombie"] = 6,
+    ["SlowZombie"] = 4,
+  },
+  [4] = {
+    ["Zombie"] = 5,
+    ["SpeedyZombie"] = 5,
+    ["SlowZombie"] = 4,
+  },
+  [5] = {
+    ["Zombie"] = 6,
+    ["FlashZombie"] = 4,
+  },
+  [6] = {
+    ["SpeedyZombie"] = 6,
+    ["SlowZombie"] = 5,
+    ["FlashZombie"] = 4,
+  },
+  [7] = {
+    ["Zombie"] = 8,
+    ["SpeedyZombie"] = 8,
+    ["SlowZombie"] = 6,
+    ["FlashZombie"] = 6,
+  },
 }
 
 local currentZombiesTable = {}
@@ -17,7 +46,7 @@ local waveSound = love.audio.newSource("sounds/WaveStart.mp3", "static")
 waveSound:setVolume(0.1)
 local waveFont = love.graphics.newFont(48)
 
-WaveSystem.GameFinished = false
+WaveSystem.TotalZombies = 0
 
 local function spawnZombie(zombieType, count)
   print("[Wave System]: Spawned ["..zombieType.."]")
@@ -30,13 +59,30 @@ end
 
 local function spawnZombieLooper()
   local totalDelay = 0
+  WaveSystem.TotalZombies = 0
   for zombieType, count in pairs(WaveSystem.Configuration[currentWave]) do
     for i=1, count do
-      local pickRandomSpawnTime = math.random(30, 50) / 10 -- [1 to 2.5 seconds]
+      local pickRandomSpawnTime = math.random(5, 10) / 10 -- [0.5 to 1 seconds]
       totalDelay = totalDelay + pickRandomSpawnTime
+      WaveSystem.TotalZombies = WaveSystem.TotalZombies + 1
       Timer.wait(totalDelay, function()
         spawnZombie(zombieType)
       end)
+    end
+  end
+end
+
+function WaveSystem:ZombieKilled()
+  WaveSystem.TotalZombies = WaveSystem.TotalZombies - 1
+  print("[Wave System]: Remaining zombies: " .. WaveSystem.TotalZombies)
+
+  if WaveSystem.TotalZombies <= 0 then
+    if WaveSystem.Configuration[currentWave + 1] ~= nil then
+      print("[Wave System]: Wave cleared! Next wave in 2 seconds...")
+      Character.CharacterTable.Health = 100
+      Timer.wait(2, WaveSystem.Init)
+    else
+      print("[Wave System]: All waves cleared! You win!")
     end
   end
 end

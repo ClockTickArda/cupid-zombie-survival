@@ -1,12 +1,10 @@
 local UI = {}
 local Stamina = require("Modules.Stamina")
-
-function UI.Init()
-  
-end
+local HealthUI = require("Modules.HealthUI")
 
 function UI:Draw()
   Stamina:Draw()
+  HealthUI:Draw()
 end
 
 return UI

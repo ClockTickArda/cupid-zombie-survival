@@ -2,8 +2,19 @@ local loadedModules = {}
 local cupid = require("cupid")
 
 function love.load()
+print([[
+      .--------.
+    .'    12    '.
+   /  11      1   \
+  |  10    |    2  | CLOCK TICK ARDA
+  | 9      +---  3 | Coding since 2021
+  |  8          4  | Never give up on life!
+   \  7       5   /
+    '.    6     .'
+      '--------'
+]])
   print("[Loader]: ZOMBIE SURVIVAL, by ClockTickArda!")
-  print("[Loader]: Love y'all from [TR]")
+  print("[Loader]: Love y'all from [Turkiye] 👊")
   print("[Loader]: Loading modules")
   print("----------------------------")
 

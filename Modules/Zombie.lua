@@ -2,21 +2,34 @@ local Zombie = {}
 local Character = require("Modules.Character")
 local Timer = require("Modules.Timer")
 
-local zombieDeathSound = love.audio.newSource("sounds/zombieDeath.mp3", "static")
-local zombieSound = love.audio.newSource("sounds/zombieSound.mp3", "static")
-zombieDeathSound:setVolume(0.1)
-zombieSound:setLooping(true)
-zombieSound:setVolume(0.4)
-
 local DB = {
   ["Zombie"] = {
     Health = 10,
     Speed = 100,
     Damage = 10,
+    Color = {0.1, 0.7, 0.1}, -- Green
+  },
+  ["SpeedyZombie"] = {
+    Health = 5,
+    Speed = 180,
+    Damage = 5,
+    Color = {0.1, 0.1, 0.7}, -- Blue
+  },
+  ["SlowZombie"] = {
+    Health = 20,
+    Speed = 60,
+    Damage = 20,
+    Color = {0.1, 0.4, 0.1}, -- Dark green
+  },
+  ["FlashZombie"] = {
+    Health = 5,
+    Speed = 240,
+    Damage = 10,
+    Color = {1, 1, 0}, -- Bright yellow
   },
 }
 
-local ZombiesTable = {}
+Zombie.ZombiesTable = {}
 
 local function clearDamageDebounce()
   Character.CharacterTable.DamageDebounce = false
@@ -25,6 +38,9 @@ end
 function Zombie:Spawn(zombieType)
   local zombieData = DB[zombieType]
   if zombieData ~= nil then
+    local zombieSound = love.audio.newSource("sounds/zombieSound.mp3", "static")
+    zombieSound:setLooping(true)
+    zombieSound:setVolume(0.4)
     local screenW, screenH = love.graphics.getDimensions() -- Screen width and height
     local offset = 50 -- How many distance from outside(50px)
     local side = math.random(1, 4) -- 1 UP 2 Down 3 Left 4 Right
@@ -45,12 +61,14 @@ function Zombie:Spawn(zombieType)
       randomYPos = math.random(0, screenH)
     end
 
-    table.insert(ZombiesTable, {
+    table.insert(Zombie.ZombiesTable, {
       Health = zombieData.Health,
       Speed = zombieData.Speed,
       XPos = randomXPos,
       YPos = randomYPos,
-      Damage = zombieData.Damage
+      Damage = zombieData.Damage,
+      idleSound = zombieSound,
+      Color = zombieData.Color,
     })
     zombieSound:play()
   end
@@ -59,7 +77,7 @@ end
 function Zombie:Update(dt)
   local CharXPos = Character.CharacterTable.characterXPos
   local CharYPos = Character.CharacterTable.characterYPos
-  for i, zombie in ipairs(ZombiesTable) do
+  for i, zombie in ipairs(Zombie.ZombiesTable) do
     local distanceX = CharXPos - zombie.XPos
     local distanceY = CharYPos - zombie.YPos
     -- Pythagorean theorem
@@ -86,8 +104,8 @@ function Zombie:Update(dt)
 end
 
 function Zombie:Draw()
-  for i, zombie in ipairs(ZombiesTable) do
-    love.graphics.setColor(0.1,0.7,0.1)
+  for i, zombie in ipairs(Zombie.ZombiesTable) do
+    love.graphics.setColor(zombie.Color)
     love.graphics.circle("fill", zombie.XPos, zombie.YPos, 15)
     love.graphics.setColor(1, 1, 1)
   end

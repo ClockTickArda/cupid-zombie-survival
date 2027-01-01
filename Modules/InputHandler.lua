@@ -1,11 +1,16 @@
 local InputHandler = {}
 local character = require("Modules.Character")
 local Stamina = require("Modules.Stamina")
+local Intro = require("Modules.Intro")
 
 local CharacterTable = character.CharacterTable
 
+--A little fix required:Make the character not leave the screen.
 function InputHandler:Update(dt)
   --Character input handling section
+
+  if Intro.Playing == true then return end --Character move protection while being in intro.
+  
   if love.keyboard.isDown("w") then
     CharacterTable.characterYPos = CharacterTable.characterYPos - CharacterTable.characterYSpeed * dt
   end

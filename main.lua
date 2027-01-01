@@ -1,8 +1,8 @@
 local loadedModules = {}
 
 function love.load()
-  print("[Loader]: FOREST SURVIVAL, by ClockTickArda!")
-  print("[Loader]: Version: 0.1 Alpha")
+  print("[Loader]: ZOMBIE SURVIVAL, by ClockTickArda!")
+  print("[Loader]: Love y'all from [TR]")
   print("[Loader]: Loading modules")
   print("----------------------------")
 
@@ -32,11 +32,13 @@ function love.load()
 end
 
 function love.draw()
+  loadedModules.Intro:Draw()
   loadedModules.Character:Draw()
-  loadedModules.UI:Draw()
+  loadedModules.UI:Draw() --i know that this will cause overlapping.But for intro.I need this.
 end
 
 function love.update(dt)
   loadedModules.InputHandler:Update(dt)
   loadedModules.Stamina:Update(dt)
+  loadedModules.Intro:Update(dt)
 end

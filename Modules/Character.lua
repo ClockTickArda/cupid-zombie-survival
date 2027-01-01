@@ -7,6 +7,7 @@ Character.CharacterTable = {
   characterYSpeed = 150,
   baseXSpeed = 200,
   baseYSpeed = 150,
+  Health = 100, --For now its just a variable.Nothing else.
 }
 
 function Character.Init()

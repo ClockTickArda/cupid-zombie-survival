@@ -1,6 +1,6 @@
 # Zombie Survival
 
-[![Zombie Survival](https://cupid.hackclub.com/api/games/waq9q6v59e/thumbnail.png?v=ea1343bb2945)](https://cupid.hackclub.com/play/waq9q6v59e)
+[![Zombie Survival](https://cupid.hackclub.com/api/games/waq9q6v59e/thumbnail.png?v=76eec56b00cd)](https://cupid.hackclub.com/play/waq9q6v59e)
 
 A 2D zombie survival game built with LÖVE (Love2D).
 Controls:

@@ -11,11 +11,14 @@ Character.CharacterTable = {
 }
 
 function Character.Init()
-  
+
 end
 
 function Character:Draw()
+  love.graphics.setColor(0,0,0)
   love.graphics.circle("fill", Character.CharacterTable.characterXPos, Character.CharacterTable.characterYPos, 15)
+  love.graphics.setColor(1,1,1)
+  love.graphics.circle("fill", Character.CharacterTable.characterXPos, Character.CharacterTable.characterYPos, 12)
 end
 
 return Character

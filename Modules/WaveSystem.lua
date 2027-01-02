@@ -2,6 +2,7 @@ local WaveSystem = {}
 local Intro = require("Modules.Intro")
 local Zombie = require("Modules.Zombie")
 local Timer = require("Modules.Timer")
+local Main = require("main") --to access parent.
 local Character = require("Modules.Character")
 
 WaveSystem.Configuration = {
@@ -75,9 +76,10 @@ end
 function WaveSystem:ZombieKilled()
   WaveSystem.TotalZombies = WaveSystem.TotalZombies - 1
   print("[Wave System]: Remaining zombies: " .. WaveSystem.TotalZombies)
-
+  Main.Score.KilledZombies = Main.Score.KilledZombies + 1
   if WaveSystem.TotalZombies <= 0 then
     if WaveSystem.Configuration[currentWave + 1] ~= nil then
+      Main.Score.SurvivedWaves = currentWave
       print("[Wave System]: Wave cleared! Next wave in 2 seconds...")
       Character.CharacterTable.Health = 100
       Timer.wait(2, WaveSystem.Init)

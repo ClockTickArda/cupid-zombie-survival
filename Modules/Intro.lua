@@ -1,7 +1,7 @@
 local Intro = {}
 local Character = require("Modules.Character")
 
-Intro.Playing = true --To skip intro.Write false, otherwise, true
+Intro.Playing = false --To skip intro.Write false, otherwise, true
 local IntroBackgroundSprite = nil
 local CharacterBubbleSprite = nil
 local runningSound

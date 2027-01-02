@@ -1,30 +1,35 @@
 local Zombie = {}
 local Character = require("Modules.Character")
 local Timer = require("Modules.Timer")
+local Main = require("main")
 
 local DB = {
   ["Zombie"] = {
     Health = 10,
     Speed = 100,
     Damage = 10,
+    Radius = 15,
     Color = {0.1, 0.7, 0.1}, -- Green
   },
   ["SpeedyZombie"] = {
     Health = 5,
     Speed = 180,
     Damage = 5,
+    Radius = 15,
     Color = {0.1, 0.1, 0.7}, -- Blue
   },
   ["SlowZombie"] = {
     Health = 20,
     Speed = 60,
     Damage = 20,
+    Radius = 15,
     Color = {0.1, 0.4, 0.1}, -- Dark green
   },
   ["FlashZombie"] = {
     Health = 5,
     Speed = 240,
     Damage = 10,
+      Radius = 10, --Hard to hit.
     Color = {1, 1, 0}, -- Bright yellow
   },
 }
@@ -69,6 +74,7 @@ function Zombie:Spawn(zombieType)
       Damage = zombieData.Damage,
       idleSound = zombieSound,
       Color = zombieData.Color,
+      Radius = zombieData.Radius,
     })
     zombieSound:play()
   end
@@ -83,13 +89,15 @@ function Zombie:Update(dt)
     -- Pythagorean theorem
     local calculatedDistance = math.sqrt(distanceX * distanceX + distanceY * distanceY)
     --Zombie hit
-    if calculatedDistance > 0 and calculatedDistance <= 15 and Character.CharacterTable.DamageDebounce == false then
+    if calculatedDistance > 0 and calculatedDistance <= zombie.Radius + 1 and Character.CharacterTable.DamageDebounce == false then
       if Character.CharacterTable.Health > 0 and Character.CharacterTable.Health - zombie.Damage > 0 then
         Character.CharacterTable.DamageDebounce = true
         Character.CharacterTable.Health = Character.CharacterTable.Health - zombie.Damage
         Timer.wait(0.5, clearDamageDebounce)
       else
-        print("Game over should be triggered.")
+        if Main.GameOver ~= true then
+          Main.GameOver = true
+        end
       end
     end
 
@@ -106,7 +114,7 @@ end
 function Zombie:Draw()
   for i, zombie in ipairs(Zombie.ZombiesTable) do
     love.graphics.setColor(zombie.Color)
-    love.graphics.circle("fill", zombie.XPos, zombie.YPos, 15)
+    love.graphics.circle("fill", zombie.XPos, zombie.YPos, zombie.Radius)
     love.graphics.setColor(1, 1, 1)
   end
 end

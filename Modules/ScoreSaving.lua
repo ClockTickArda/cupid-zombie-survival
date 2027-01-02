@@ -1,3 +1,0 @@
-local Score = {}
-
-return Score

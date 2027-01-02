@@ -1,6 +1,10 @@
 local Timer = {}
 Timer.Queue = {}
 
+--There is a timer problem that it counts faster(or i think like it)
+--But i add extra 0.2 or 0.3 when i want to use timer.
+--Think smart, not harder
+
 function Timer.wait(duration, callback)
   table.insert(Timer.Queue, {
       timeLeft = duration,

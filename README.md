@@ -2,11 +2,11 @@
 
 [![Zombie Survival](https://cupid.hackclub.com/api/games/waq9q6v59e/thumbnail.png?v=76eec56b00cd)](https://cupid.hackclub.com/play/waq9q6v59e)
 
-A 2D zombie survival game built with LÖVE (Love2D).
-Controls:
-WASD - Movement
-Left Shift - Sprint
-Left Mouse Button - Shoot
+### Controls
+- **WASD** – Move
+- **Left Shift** – Sprint
+- **Left Mouse Button** – Shoot
+- **1 / 2 / 3** – Select Upgrades
 
 **[Play it on Cupid](https://cupid.hackclub.com/play/waq9q6v59e)**
 

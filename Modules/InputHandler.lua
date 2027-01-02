@@ -3,13 +3,14 @@ local character = require("Modules.Character")
 local Stamina = require("Modules.Stamina")
 local Intro = require("Modules.Intro")
 local Gun = require("Modules.Gun")
+local UpgradeManager = require("Modules.UpgradeManager")
 
 local CharacterTable = character.CharacterTable
 
 function InputHandler:Update(dt)
   -- Intro devam ederken hareketi engelle
   if Intro.Playing == true then return end
-
+  
   if love.keyboard.isDown("w") then
     CharacterTable.characterYPos = CharacterTable.characterYPos - CharacterTable.characterYSpeed * dt
   end
@@ -31,6 +32,16 @@ function InputHandler:Update(dt)
     Gun.Shooting = true
   else
     Gun.Shooting = false
+  end
+
+  if love.keyboard.isDown("1") then
+    UpgradeManager.SelectUpgrade(1)
+  end
+  if love.keyboard.isDown("2") then
+    UpgradeManager.SelectUpgrade(2)
+  end
+  if love.keyboard.isDown("3") then
+    UpgradeManager.SelectUpgrade(3)
   end
 
   -- Prevent character from going outside the screen

@@ -4,9 +4,10 @@ local Zombie = require("Modules.Zombie")
 local WaveSystem = require("Modules.WaveSystem")
 
 local GunSpeed = 800
-local GunCooldown = 0.5
+Gun.GunCooldown = 0.5
+Gun.GunDamage = 5
+
 local cooldownTimer = 0
-local GunDamage = 5
 
 local Bullets = {}
 
@@ -68,7 +69,7 @@ function Gun:Update(dt)
 
   if Gun.Shooting == true and cooldownTimer <= 0 then
     Gun:Shoot()
-    cooldownTimer = GunCooldown
+    cooldownTimer = Gun.GunCooldown
     local shootSound = love.audio.newSource("sounds/gunShoot.mp3", "static")
     shootSound:setVolume(0.3)
     shootSound:play()
@@ -91,10 +92,10 @@ function Gun:Update(dt)
       local distance = math.sqrt(dx * dx + dy * dy)
 
       --Hit prediction(bullet and the zombie radius)
-      if distance < (bullet.radius + 15) then
-        zombie.Health = zombie.Health - GunDamage
+      if distance < (bullet.radius + zombie.Radius) then
+        zombie.Health = zombie.Health - Gun.GunDamage
         bulletHit = true
-        
+
         if zombie.Health <= 0 then
           local zombieDeathSound = love.audio.newSource("sounds/zombieDeath.mp3", "static")
           zombieDeathSound:setVolume(0.1)
@@ -103,7 +104,7 @@ function Gun:Update(dt)
           WaveSystem:ZombieKilled()
           table.remove(Zombie.ZombiesTable, j)
         end
-        
+
         break --prevent bullet from dual hit.
       end
     end

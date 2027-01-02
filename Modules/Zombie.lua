@@ -29,8 +29,45 @@ local DB = {
     Health = 5,
     Speed = 240,
     Damage = 10,
-      Radius = 10, --Hard to hit.
+    Radius = 10,
     Color = {1, 1, 0}, -- Bright yellow
+  },
+
+  -- Yeni eklenenler:
+  ["TankZombie"] = {
+    Health = 60,
+    Speed = 45,
+    Damage = 30,
+    Radius = 24,
+    Color = {0.4, 0.4, 0.45}, -- Gray
+  },
+  ["MiniZombie"] = {
+    Health = 3,
+    Speed = 160,
+    Damage = 5,
+    Radius = 8,
+    Color = {0.6, 0.9, 0.2}, -- Lime
+  },
+  ["BruiserZombie"] = {
+    Health = 30,
+    Speed = 95,
+    Damage = 25,
+    Radius = 18,
+    Color = {0.8, 0.2, 0.2}, -- Red
+  },
+  ["GhostZombie"] = {
+    Health = 15,
+    Speed = 135,
+    Damage = 15,
+    Radius = 14,
+    Color = {0.6, 0.3, 0.8}, -- Purple
+  },
+  ["BossZombie"] = {
+    Health = 200,
+    Speed = 55,
+    Damage = 40,
+    Radius = 35,
+    Color = {0.5, 0.0, 0.0}, -- Dark red
   },
 }
 
